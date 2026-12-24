@@ -79,5 +79,31 @@
 
         document.getElementById('status').innerText = 'Game Ready!';
     </script>
+    On-Screen Touch Controls
+​HTML/CSS/JS Code Snippet
+​<h3>On-Screen Touch Controls (HTML/CSS/JS)</h3>
+​Here is a lightweight, responsive touch-control snippet:
+​<pre><!-- HTML -->
+<div id="touch-controls">
+<button class="btn" id="btn-left">&#9664;</button>
+<button class="btn" id="btn-right">&#9654;</button>
+<button class="btn" id="btn-action">JUMP</button>
+</div>
+​<!-- CSS -->
+<style>
+#touch-controls { position: fixed; bottom: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 9999; }
+.btn { width: 65px; height: 65px; background: rgba(255, 255, 255, 0.25); border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 50%; color: white; font-size: 20px; font-weight: bold; display: flex; align-items: center; justify-content: center; pointer-events: auto; user-select: none; backdrop-filter: blur(4px); touch-action: manipulation; }
+.btn:active { background: rgba(255, 255, 255, 0.5); transform: scale(0.95); }
+#btn-action { border-radius: 16px; width: 90px; }
+</style>
+​<!-- JS -->
+<script>
+const leftBtn = document.getElementById('btn-left');
+const rightBtn = document.getElementById('btn-right');
+const actionBtn = document.getElementById('btn-action');
+leftBtn.addEventListener('touchstart', (e) => { e.preventDefault(); });
+rightBtn.addEventListener('touchstart', (e) => { e.preventDefault(); });
+actionBtn.addEventListener('touchstart', (e) => { e.preventDefault(); });
+</script></pre>
 </body>
 </html>
